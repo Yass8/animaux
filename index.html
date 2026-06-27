@@ -1,53 +1,123 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Animaux</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Animaux</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <header>
-        <div class="blocHeader">
-            <h1>Mon site d'animaux bruyants</h1>
-            <div>Le site qu'il vaut mieux voir qu'attendre !</div>
+  <header>
+    <div class="blocHeader">
+      <h1>Mon site d'animaux bruyants</h1>
+      <div>Le site qu'il vaut mieux voir qu'attendre !</div>
+      <div class="controls">
+        <button id="toggleTheme" aria-pressed="false">Mode sombre</button>
+        <button id="openQuiz">Quel animal es-tu ?</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="blocAnimaux" class="grid">
+      <!-- Exemple d'une carte animal ; dupliquer pour chaque animal -->
+      <article class="animal" data-name="Loup" data-audio="audios/Lehurlementduloup.mp3" data-desc="Le loup est un animal social qui communique par hurlements.">
+        <div class="media">
+          <img src="images/wolf-gc1b1ca0cc_640.jpg" alt="Loup" loading="lazy" />
         </div>
-    </header>
-    <section id="blocAnimaux">
-        <div class="animal">
-            <img src="images/wolf-gc1b1ca0cc_640.jpg" alt="">
-            <h5>Un cri de loup</h5>
-            <audio  controls>
-                <source src="audios/Lehurlementduloup.mp3">
-            </audio>
+        <div class="card-body">
+          <h3>Un cri de loup</h3>
+          <p class="short-desc">Hurlement puissant et mystérieux.</p>
+          <div class="audio-controls">
+            <button class="play" aria-label="Jouer le son">▶️</button>
+            <span class="counter">Écouté : <span class="count">0</span></span>
+            <button class="more">En savoir plus</button>
+          </div>
         </div>
-        <div class="animal">
-            <img src="images/cat-g0660fd8ca_640.jpg" alt="">
-            <h5>miaou miaou</h5>
-            <audio  controls>
-                <source src="audios/CHATENCOLERE.mp3">
-            </audio>
+      </article>
+
+      <!-- Copie/colle les blocs ci-dessus pour chaque animal en adaptant data-* -->
+      <article class="animal" data-name="Chat" data-audio="audios/CHATENCOLERE.mp3" data-desc="Le chat utilise des miaulements pour communiquer avec les humains.">
+        <div class="media"><img src="images/cat-g0660fd8ca_640.jpg" alt="Chat" loading="lazy" /></div>
+        <div class="card-body">
+          <h3>Miaou miaou</h3>
+          <p class="short-desc">Petit mais expressif.</p>
+          <div class="audio-controls">
+            <button class="play" aria-label="Jouer le son">▶️</button>
+            <span class="counter">Écouté : <span class="count">0</span></span>
+            <button class="more">En savoir plus</button>
+          </div>
         </div>
-        <div class="animal">
-            <img src="images/animal-g0bff406ad_640.jpg" alt="">
-            <h5>cheeta</h5>
-            <audio  controls>
-                <source src="audios/petitsingequicrie.mp3">
-            </audio>
+      </article>
+
+      <article class="animal" data-name="Singe" data-audio="audios/petitsingequicrie.mp3" data-desc="Les singes ont des cris variés selon l'espèce.">
+        <div class="media"><img src="images/animal-g0bff406ad_640.jpg" alt="Singe" loading="lazy" /></div>
+        <div class="card-body">
+          <h3>Cheeta</h3>
+          <p class="short-desc">Cri aigu et rapide.</p>
+          <div class="audio-controls">
+            <button class="play" aria-label="Jouer le son">▶️</button>
+            <span class="counter">Écouté : <span class="count">0</span></span>
+            <button class="more">En savoir plus</button>
+          </div>
         </div>
-        <div class="animal">
-            <img src="images/lion-g10dd62e64_640.jpg" alt="">
-            <h5>royal !!</h5>
-            <audio  controls>
-                <source src="audios/Baringolenouveauroilion.mp3">
-            </audio>
+      </article>
+
+      <article class="animal" data-name="Lion" data-audio="audios/Baringolenouveauroilion.mp3" data-desc="Le rugissement du lion sert à marquer le territoire.">
+        <div class="media"><img src="images/lion-g10dd62e64_640.jpg" alt="Lion" loading="lazy" /></div>
+        <div class="card-body">
+          <h3>Royal !!</h3>
+          <p class="short-desc">Rugissement majestueux.</p>
+          <div class="audio-controls">
+            <button class="play" aria-label="Jouer le son">▶️</button>
+            <span class="counter">Écouté : <span class="count">0</span></span>
+            <button class="more">En savoir plus</button>
+          </div>
         </div>
+      </article>
     </section>
-    <footer>
-        <div class="footer">
-            <p>copyright &copy; All right reserved</p>
-        </div>
-    </footer>
+
+    <section id="miniGame" class="panel hidden">
+      <h2>Devine l'animal</h2>
+      <p id="gamePrompt">Écoute le son et choisis :</p>
+      <div id="gameChoices"></div>
+      <button id="startGame">Démarrer</button>
+      <div id="gameResult" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer">
+      <p>copyright &copy; All right reserved</p>
+    </div>
+  </footer>
+
+  <!-- Modale -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="close" aria-label="Fermer">✖</button>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <audio id="modalAudio" controls></audio>
+    </div>
+  </div>
+
+  <!-- Quiz modal -->
+  <div id="quizModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="close" aria-label="Fermer">✖</button>
+      <h3>Quel animal es-tu ?</h3>
+      <form id="quizForm">
+        <label>Tu préfères :</label>
+        <div><input type="radio" name="q1" value="forêt" required /> Forêt</div>
+        <div><input type="radio" name="q1" value="ville" /> Ville</div>
+        <div><input type="radio" name="q1" value="savane" /> Savane</div>
+        <button type="submit">Voir le résultat</button>
+      </form>
+      <div id="quizResult"></div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
 </body>
 </html>

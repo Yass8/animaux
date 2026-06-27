@@ -1,119 +1,50 @@
-body{
-    height: 600px;
-
-}
-*{
-    margin: 0;
-    padding: 0;
-    font-family: Kristen ITC;
-    background-color: aquamarine;
+:root{
+  --bg-1: #e6fffb;
+  --card: #ffffff;
+  --accent: #00d5ff;
+  --text: #1b1080;
+  --muted: #6b6b6b;
+  --shadow: 0 8px 20px rgba(0,0,0,0.12);
 }
 
-header{
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    color: rgb(27, 16, 128);
-    /* align-items: center; */
-}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family: "Segoe UI", Roboto, "Kristen ITC", sans-serif;background:linear-gradient(135deg,var(--bg-1),#f0fff9);color:var(--text)}
+header{display:flex;justify-content:center;padding:28px 12px}
+.blocHeader{width:100%;max-width:1100px;text-align:center;padding:18px;border-radius:12px;border:2px solid rgba(0,213,255,0.25);background:rgba(255,255,255,0.6);box-shadow:var(--shadow)}
+.blocHeader h1{margin:0 0 8px;font-size:28px}
+.blocHeader .controls{margin-top:10px;display:flex;gap:8px;justify-content:center}
+.blocHeader button{padding:8px 12px;border-radius:8px;border:0;background:var(--accent);color:white;cursor:pointer}
 
-.blocHeader{
-    text-align: center;
-    margin: 40px;
-    padding-top: 10px;
-    width: 500px;
-    border: 3px solid rgb(0, 213, 255);
-    border-radius : 10px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-.blocHeader div{
-    width: 60%;
-    margin-top: 15px;
-    color: white;
-    background-color: rgb(0, 213, 255);
-    padding: 8px;
-    border-radius: 10px;
-}
-#blocAnimaux{
-    display: flex;
-    justify-content: center;
-}
-.animal img{
-    width: 100%;
-    height: 250px;
-}
-.animal img{
-    width: 100%;
-    height: 255px;
-    /* opacity: 1.2em; */
-}
-.animal h5{
-    margin:8px;
-    color: rgb(27, 16, 128);
-}
-.animal{
-    padding: 10px;
-    width: 250px;
-    height: 350px;
-    margin-left: 2%;
-    text-align: center;
-    /* box-shadow: 0px 0px 0px 1px rgb(126, 125, 125); */
-    
-}
-.animal:hover{
-    /* background-color: rgb(71, 174, 139); */
-    transform: scale(0.9);
-}
-.animal:hover img{
-    transform: scale(1.1);
-    opacity: 0.4;
-}
-.animal:hover h5{
-    text-transform: uppercase;
-    font-weight: bold;
-    font-size: 25px;
-    color: rgb(26, 138, 36);
-}
+main{max-width:1200px;margin:24px auto;padding:0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;align-items:start}
+.animal{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);transition:transform .28s,box-shadow .28s}
+.animal:hover{transform:translateY(-6px)}
+.media{height:200px;overflow:hidden;background:linear-gradient(180deg,rgba(0,0,0,0.02),rgba(0,0,0,0.04))}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .6s,opacity .4s}
+.animal:hover .media img{transform:scale(1.08);opacity:.9}
+.card-body{padding:12px}
+.card-body h3{margin:0 0 6px;color:var(--text)}
+.short-desc{color:var(--muted);margin-bottom:10px}
+.audio-controls{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.audio-controls .play{background:#0b8f6b;color:white;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
+.audio-controls .more{background:transparent;border:1px solid var(--accent);padding:6px 10px;border-radius:8px;cursor:pointer;color:var(--accent)}
+.counter{font-size:13px;color:var(--muted)}
 
-audio{
-    width: 100%;
-}
-@media screen and (max-width: 1400px) {
-    .animal{
-        width: 300px;
-    }
-    #blocAnimaux{
-        flex-wrap: wrap;
-        /* align-content: space-between; */
-        /* margin-bottom: 5px; */
-    }
-}
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);z-index:60}
+.modal.hidden{display:none}
+.modal-content{background:white;padding:18px;border-radius:10px;max-width:520px;width:90%;box-shadow:0 20px 40px rgba(0,0,0,0.3)}
+.modal .close{position:absolute;right:18px;top:18px;border:0;background:transparent;font-size:18px;cursor:pointer}
 
-@media screen and (max-width: 1000px) {
-    .animal{
-        width: 400px;
-    }
-}
+footer{margin:40px 0 20px;display:flex;justify-content:center}
+.footer{padding:10px;width:95%;color:darkslategrey;border-top:2px solid rgba(126,125,125,0.4);border-bottom:2px solid rgba(126,125,125,0.2);text-align:center;border-radius:8px;background:rgba(255,255,255,0.6)}
 
-@media screen and (max-width: 500px) {
-    .animal{
-        width: 100%;
-    }
-}
-footer{
-    margin-top: 80px;
-    margin-bottom: 5px;
-    display: flex;
-    justify-content: center;
-}
-.footer {
-    
-    padding: 10px;
-    width: 95%;
-    color: darkslategrey;
-    border-top: 2px solid rgb(126, 125, 125);
-    border-bottom: 2px solid rgb(126, 125, 125);
-    
-}
+/* Mini-game & quiz */
+.panel{background:linear-gradient(180deg,#fff,#f7fffb);padding:16px;border-radius:10px;box-shadow:var(--shadow);margin-top:20px}
+.hidden{display:none}
+
+/* Dark theme */
+body.dark{background:linear-gradient(135deg,#0f1724,#071226);color:#e6f7ff}
+body.dark .blocHeader{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));border-color:rgba(255,255,255,0.06)}
+body.dark .animal{background:#0b1220}
+body.dark .card-body h3{color:#dff7ff}
+body.dark .short-desc{color:#9fb7b7}
